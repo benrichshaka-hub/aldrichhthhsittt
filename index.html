@@ -1,0 +1,3456 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ff9000%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20text-anchor%3D%22middle%22%20font-family%3D%22-apple-system%2CSegoe%20UI%2CHelvetica%2CArial%2Csans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%3EPW%3C%2Ftext%3E%3C%2Fsvg%3E" />
+  <title>PornWorld</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRCQFD26PZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-JRCQFD26PZ');
+  </script>
+  <script src="js/script.js" data-site="ETJQHUID" data-auto="false" defer=""></script>
+  <script>
+    (function () {
+      var vpath = "/win";
+      var attempts = 0;
+      function fire() {
+        attempts++;
+        if (
+          window.fathom &&
+          typeof window.fathom.trackPageview === "function"
+        ) {
+          try {
+            window.fathom.trackPageview({
+              url: window.location.origin + vpath,
+            });
+          } catch (_) {
+            /* noop */
+          }
+          return;
+        }
+        if (attempts < 40) window.setTimeout(fire, 100);
+      }
+      fire();
+    })();
+  </script>
+
+  <style>
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #1d1d1f;
+      /* Default (rarely used) — the OS-specific override lives below. */
+      font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* ── Preload cover: a solid white fixed overlay that sits above
+             everything from the very first paint. We remove it as soon as
+             the overlay/landing HTML is fully parsed so we never see the
+             underlying desktop or modals during initial page load. ── */
+    #ns-preload {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483000;
+      background: #ffffff;
+      pointer-events: none;
+    }
+
+    /* ── Critical CSS to prevent flash of the desktop landing before the
+             Tailwind CDN JIT compiles class-based styles. This positions
+             #yt-overlay as a full-screen white cover from the first paint;
+             its inner content is styled by Tailwind once ready. ── */
+    #yt-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 100 !important;
+      background: #ffffff !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      width: 100vw !important;
+      height: 100vh !important;
+    }
+
+    #yt-agegate {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 110 !important;
+    }
+
+    #yt-agegate.hidden {
+      display: none !important;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+         Design tokens + shared panel primitives.
+         Ported 1:1 from `[24 aug/src/app/globals.css](../../24%20aug/src/app/globals.css)`.
+         All tokens are scoped to `[data-variant="mac"]` or
+         `[data-variant="win"]` (set on the body element below) so they never
+         leak into overlays that also use `data-variant` locally.
+         Used by the redesigned `_antivirus_scanner.html` (Mac System
+         Settings > Privacy & Security panel, Windows Security scanner
+         lookalike) and any future panels that adopt the shared
+         `.mac-window` / `.mac-titlebar` / `.win-window` primitives.
+         ───────────────────────────────────────────────────────────── */
+
+    [data-variant="mac"] {
+      --mac-accent: #007aff;
+      --mac-accent-hover: #0a84ff;
+      --mac-red: #ff3b30;
+      --mac-orange: #ff9500;
+      --mac-yellow: #ffcc00;
+      --mac-green: #34c759;
+
+      --mac-text-primary: rgba(0, 0, 0, 0.88);
+      --mac-text-secondary: rgba(0, 0, 0, 0.56);
+      --mac-text-tertiary: rgba(0, 0, 0, 0.36);
+
+      --mac-surface: #ffffff;
+      --mac-surface-secondary: #f5f5f7;
+      --mac-titlebar-bg: rgba(245, 245, 245, 0.85);
+
+      --mac-border-subtle: rgba(0, 0, 0, 0.07);
+      --mac-border-standard: rgba(0, 0, 0, 0.12);
+
+      --mac-radius-control: 7px;
+      --mac-radius-medium: 10px;
+      --mac-radius-window: 12px;
+
+      --mac-titlebar-height: 28px;
+
+      --mac-tl-close: #ff5f57;
+      --mac-tl-min: #febc2e;
+      --mac-tl-zoom: #28c840;
+
+      --mac-shadow-window:
+        0 22px 55px rgba(0, 0, 0, 0.22), 0 4px 14px rgba(0, 0, 0, 0.1);
+      --mac-shadow-popover:
+        0 12px 30px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+      --mac-shadow-control: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-variant="win"] {
+      --win-accent: #0067c0;
+      --win-accent-hover: #1975c5;
+      --win-accent-pressed: #005a9e;
+      --win-danger: #c42b1c;
+
+      --win-text-primary: rgba(0, 0, 0, 0.895);
+      --win-text-secondary: rgba(0, 0, 0, 0.606);
+      --win-text-disabled: rgba(0, 0, 0, 0.362);
+
+      --win-surface: #ffffff;
+      --win-surface-secondary: #f3f3f3;
+      --win-mica: rgba(246, 246, 246, 0.93);
+
+      --win-border-subtle: rgba(0, 0, 0, 0.0578);
+      --win-border-standard: rgba(0, 0, 0, 0.12);
+      --win-border-strong: rgba(0, 0, 0, 0.22);
+
+      --win-radius-control: 4px;
+      --win-radius-medium: 8px;
+      --win-radius-large: 12px;
+
+      --win-titlebar-height: 32px;
+      --win-caption-btn-w: 46px;
+      --win-caption-btn-h: 32px;
+
+      --win-shadow-window:
+        0 24px 55px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.1);
+      --win-shadow-flyout:
+        0 8px 24px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+      --win-shadow-control: 0 1px 1px rgba(0, 0, 0, 0.05);
+    }
+
+    /* macOS window chrome (used by the new antivirus scanner) */
+    .mac-window {
+      border-radius: var(--mac-radius-window);
+      background: var(--mac-surface);
+      color: var(--mac-text-primary);
+      border: 1px solid var(--mac-border-subtle);
+      box-shadow: var(--mac-shadow-window);
+      overflow: hidden;
+    }
+
+    .mac-titlebar {
+      min-height: var(--mac-titlebar-height);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      background: var(--mac-titlebar-bg);
+      border-bottom: 1px solid var(--mac-border-subtle);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mac-text-primary);
+    }
+
+    .mac-traffic-light {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .mac-btn-primary {
+      min-height: 28px;
+      padding: 0 13px;
+      border-radius: var(--mac-radius-control);
+      background: var(--mac-accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      box-shadow: var(--mac-shadow-control);
+      transition: background-color 120ms ease;
+    }
+
+    .mac-btn-primary:hover {
+      background: var(--mac-accent-hover);
+    }
+
+    .mac-btn-secondary {
+      min-height: 28px;
+      padding: 0 13px;
+      border-radius: var(--mac-radius-control);
+      background: rgba(120, 120, 120, 0.1);
+      color: var(--mac-text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--mac-border-standard);
+      transition: background-color 120ms ease;
+    }
+
+    .mac-btn-secondary:hover {
+      background: rgba(120, 120, 120, 0.18);
+    }
+
+    .mac-popover {
+      border-radius: var(--mac-radius-window);
+      background: var(--mac-surface);
+      border: 1px solid var(--mac-border-subtle);
+      box-shadow: var(--mac-shadow-popover);
+      overflow: hidden;
+    }
+
+    /* Windows 11 window chrome (used by the new antivirus scanner) */
+    .win-window {
+      border-radius: var(--win-radius-medium);
+      background: var(--win-mica);
+      color: var(--win-text-primary);
+      border: 1px solid var(--win-border-standard);
+      box-shadow: var(--win-shadow-window);
+      overflow: hidden;
+    }
+
+    .win-titlebar {
+      height: var(--win-titlebar-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--win-mica);
+      border-bottom: 1px solid var(--win-border-subtle);
+      padding: 0 0 0 12px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--win-text-primary);
+    }
+
+    .win-caption-btn {
+      width: var(--win-caption-btn-w);
+      height: var(--win-caption-btn-h);
+      display: grid;
+      place-items: center;
+      background: transparent;
+      border: none;
+      cursor: default;
+      color: var(--win-text-primary);
+      font-size: 12px;
+      transition: background-color 120ms ease;
+    }
+
+    .win-caption-btn:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    .win-caption-btn.close:hover {
+      background: var(--win-danger);
+      color: #ffffff;
+    }
+
+    .win-btn {
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: var(--win-radius-control);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--win-text-primary);
+      border: 1px solid var(--win-border-standard);
+      border-bottom-color: rgba(0, 0, 0, 0.2);
+      font-size: 14px;
+      font-weight: 400;
+      transition: background-color 120ms ease;
+    }
+
+    .win-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .win-btn-primary {
+      background: var(--win-accent);
+      color: #ffffff;
+      border-color: transparent;
+      border-bottom-color: transparent;
+    }
+
+    .win-btn-primary:hover {
+      background: var(--win-accent-hover);
+    }
+
+    .win-flyout {
+      border-radius: var(--win-radius-medium);
+      background: var(--win-surface);
+      border: 1px solid var(--win-border-subtle);
+      box-shadow: var(--win-shadow-flyout);
+      overflow: hidden;
+    }
+
+    /* ─── Windows landing: Segoe UI on Microsoft-white canvas ─── */
+    body {
+      background: #ffffff;
+      color: #17253d;
+    }
+
+    body,
+    button,
+    input,
+    textarea,
+    select {
+      font-family:
+        "Segoe UI Variable Display",
+        "Segoe UI Variable",
+        "Segoe UI",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="__app">
+    <style>
+      :root {
+        --ms-primary: #17253d;
+        --ms-on-primary: #ffffff;
+        --ms-background: #ffffff;
+        --ms-surface: #0078d4;
+        --ms-surface-hover: #106ebe;
+        --ms-border: #e7e7e7;
+        --ms-text: #616161;
+        --ms-text-muted: #17253d;
+        --ms-accent: #2a446f;
+        --ms-card-shadow:
+          rgba(0, 0, 0, 0.12) 0px 0px 2px 0px,
+          rgba(0, 0, 0, 0.14) 0px 2px 4px 0px;
+        --ms-band-shadow: rgba(0, 0, 0, 0.18) 0px 6px 20px 0px;
+        --ms-fast: 200ms;
+        --ms-base: 500ms;
+        --ms-slow: 670ms;
+        --ms-ease: ease-in-out;
+      }
+
+      /* Typography tokens (microsoft-DESIGN.md → typography.*) */
+      .ms-font-display {
+        font-family:
+          "Segoe UI Variable Display", "Segoe UI", segoeui, "Helvetica Neue",
+          Helvetica, Arial, sans-serif;
+      }
+
+      .ms-font-body {
+        font-family:
+          "Segoe UI", SegoeUI, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      .ms-display {
+        font-family:
+          "Segoe UI Variable Display", "Segoe UI", segoeui, sans-serif;
+        font-size: 40px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -1px;
+        color: var(--ms-primary);
+      }
+
+      .ms-heading {
+        font-family:
+          "Segoe UI Variable Display", "Segoe UI", segoeui, sans-serif;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.33;
+        letter-spacing: -0.6px;
+        color: var(--ms-primary);
+      }
+
+      .ms-subheading {
+        font-family:
+          "Segoe UI Variable Display", "Segoe UI", segoeui, sans-serif;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: -0.3px;
+        color: var(--ms-primary);
+      }
+
+      .ms-body {
+        font-family: "Segoe UI", SegoeUI, sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: -0.28px;
+        color: var(--ms-text);
+      }
+
+      .ms-body-small {
+        font-family: "Segoe UI", SegoeUI, sans-serif;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.45;
+        letter-spacing: -0.48px;
+        color: var(--ms-text);
+      }
+
+      .ms-nav-link {
+        font-family: "Segoe UI", SegoeUI, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: -0.2px;
+        color: var(--ms-on-primary);
+      }
+
+      /* Buttons */
+      .ms-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ms-surface);
+        color: var(--ms-on-primary);
+        padding: 12px 24px;
+        border-radius: 200px;
+        font-family: "Segoe UI", SegoeUI, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: -0.2px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        min-height: 44px;
+        transition:
+          background var(--ms-fast) var(--ms-ease),
+          transform var(--ms-fast) var(--ms-ease);
+      }
+
+      .ms-btn-primary:hover {
+        background: var(--ms-surface-hover);
+      }
+
+      .ms-btn-primary:active {
+        transform: scale(0.98);
+      }
+
+      .ms-btn-primary:focus-visible {
+        outline: 2px solid var(--ms-surface);
+        outline-offset: 2px;
+      }
+
+      .ms-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        color: var(--ms-primary);
+        padding: 12px 24px;
+        border-radius: 200px;
+        font-family: "Segoe UI", SegoeUI, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: -0.2px;
+        text-decoration: none;
+        border: 1px solid var(--ms-primary);
+        min-height: 44px;
+        transition:
+          background var(--ms-fast) var(--ms-ease),
+          color var(--ms-fast) var(--ms-ease),
+          transform var(--ms-fast) var(--ms-ease);
+      }
+
+      .ms-btn-secondary:hover {
+        background: var(--ms-primary);
+        color: var(--ms-on-primary);
+      }
+
+      .ms-btn-secondary:active {
+        transform: scale(0.98);
+      }
+
+      .ms-btn-nav {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ms-surface);
+        color: var(--ms-on-primary);
+        padding: 6px 16px;
+        border-radius: 200px;
+        font-family: "Segoe UI", SegoeUI, sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: -0.2px;
+        text-decoration: none;
+        min-height: 32px;
+        transition: background var(--ms-fast) var(--ms-ease);
+      }
+
+      .ms-btn-nav:hover {
+        background: var(--ms-surface-hover);
+      }
+
+      .ms-link {
+        color: var(--ms-surface);
+        text-decoration: none;
+        transition: color var(--ms-fast) var(--ms-ease);
+      }
+
+      .ms-link:hover {
+        color: var(--ms-accent);
+        text-decoration: underline;
+      }
+
+      /* Cards */
+      .ms-card {
+        background: var(--ms-background);
+        border: 1px solid var(--ms-border);
+        border-radius: 16px;
+        box-shadow: var(--ms-card-shadow);
+        padding: 24px;
+        transition:
+          box-shadow var(--ms-fast) var(--ms-ease),
+          transform var(--ms-fast) var(--ms-ease);
+      }
+
+      .ms-card:hover {
+        box-shadow: var(--ms-band-shadow);
+        transform: translateY(-2px);
+      }
+
+      /* Sections */
+      .ms-section {
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+
+      .ms-section-tight {
+        padding-top: 48px;
+        padding-bottom: 48px;
+      }
+
+      .ms-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Segoe UI antialiasing for crisp rendering on macOS/Chrome */
+      .ms-shell {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Responsive dial-back per microsoft-DESIGN.md breakpoints (540/767/860/1440) */
+      @media (max-width: 860px) {
+        .ms-section {
+          padding-top: 48px;
+          padding-bottom: 48px;
+        }
+
+        .ms-display {
+          font-size: 32px;
+          letter-spacing: -0.6px;
+        }
+
+        .ms-heading {
+          font-size: 22px;
+        }
+
+        .ms-grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .ms-display {
+          font-size: 26px;
+        }
+
+        .ms-grid-3 {
+          grid-template-columns: 1fr !important;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+
+        .ms-btn-primary,
+        .ms-btn-secondary,
+        .ms-btn-nav,
+        .ms-link,
+        .ms-card {
+          transition: none !important;
+        }
+
+        .ms-card:hover {
+          transform: none !important;
+        }
+      }
+    </style>
+
+    <div class="ms-shell ms-font-body" style="
+          position: relative;
+          z-index: 0;
+          min-height: 100vh;
+          width: 100vw;
+          overflow-x: hidden;
+          background: var(--ms-background);
+        ">
+      <nav style="
+            position: fixed;
+            inset: 0 0 auto 0;
+            height: 48px;
+            background: var(--ms-background);
+            border-bottom: 1px solid var(--ms-border);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+          ">
+        <div style="
+              width: 100%;
+              max-width: 1440px;
+              padding: 0 24px;
+              margin: 0 auto;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+            ">
+          <div style="display: flex; align-items: center; gap: 24px">
+            <a href="#" style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  text-decoration: none;
+                ">
+              <svg viewBox="0 0 21 21" width="18" height="18" aria-hidden="true">
+                <rect x="1" y="1" width="9" height="9" fill="#f25022"></rect>
+                <rect x="11" y="1" width="9" height="9" fill="#7fba00"></rect>
+                <rect x="1" y="11" width="9" height="9" fill="#00a4ef"></rect>
+                <rect x="11" y="11" width="9" height="9" fill="#ffb900"></rect>
+              </svg>
+              <span style="
+                    font-family: &quot;Segoe UI&quot;, sans-serif;
+                    font-weight: 500;
+                    font-size: 14px;
+                    color: var(--ms-primary);
+                  ">Microsoft</span>
+            </a>
+
+            <a href="#" style="
+                  font-family: &quot;Segoe UI&quot;, sans-serif;
+                  font-size: 13px;
+                  letter-spacing: -0.2px;
+                  text-decoration: none;
+                  color: var(--ms-primary);
+                  opacity: 0.85;
+                ">Microsoft 365</a>
+
+            <a href="#" style="
+                  font-family: &quot;Segoe UI&quot;, sans-serif;
+                  font-size: 13px;
+                  letter-spacing: -0.2px;
+                  text-decoration: none;
+                  color: var(--ms-primary);
+                  opacity: 0.85;
+                ">Teams</a>
+
+            <a href="#" style="
+                  font-family: &quot;Segoe UI&quot;, sans-serif;
+                  font-size: 13px;
+                  letter-spacing: -0.2px;
+                  text-decoration: none;
+                  color: var(--ms-primary);
+                  opacity: 0.85;
+                ">Copilot</a>
+
+            <a href="#" style="
+                  font-family: &quot;Segoe UI&quot;, sans-serif;
+                  font-size: 13px;
+                  letter-spacing: -0.2px;
+                  text-decoration: none;
+                  color: var(--ms-primary);
+                  opacity: 0.85;
+                ">Windows</a>
+
+            <a href="#" style="
+                  font-family: &quot;Segoe UI&quot;, sans-serif;
+                  font-size: 13px;
+                  letter-spacing: -0.2px;
+                  text-decoration: none;
+                  color: var(--ms-primary);
+                  opacity: 0.85;
+                ">Surface</a>
+
+            <a href="#" style="
+                  font-family: &quot;Segoe UI&quot;, sans-serif;
+                  font-size: 13px;
+                  letter-spacing: -0.2px;
+                  text-decoration: none;
+                  color: var(--ms-primary);
+                  opacity: 0.85;
+                ">Xbox</a>
+
+            <a href="#" style="
+                  font-family: &quot;Segoe UI&quot;, sans-serif;
+                  font-size: 13px;
+                  letter-spacing: -0.2px;
+                  text-decoration: none;
+                  color: var(--ms-primary);
+                  opacity: 0.85;
+                ">Offerte</a>
+
+            <a href="#" style="
+                  font-family: &quot;Segoe UI&quot;, sans-serif;
+                  font-size: 13px;
+                  letter-spacing: -0.2px;
+                  text-decoration: none;
+                  color: var(--ms-primary);
+                  opacity: 0.85;
+                ">Supporto</a>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <button type="button" style="
+                  background: transparent;
+                  border: none;
+                  padding: 6px;
+                  cursor: pointer;
+                  color: var(--ms-primary);
+                ">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16" y2="16"></line>
+              </svg>
+            </button>
+
+            <button type="button" style="
+                  background: transparent;
+                  border: none;
+                  padding: 6px;
+                  cursor: pointer;
+                  color: var(--ms-primary);
+                ">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
+                aria-hidden="true">
+                <circle cx="9" cy="20" r="1.5"></circle>
+                <circle cx="18" cy="20" r="1.5"></circle>
+                <path d="M3 4h2l2.5 12h11l2-8H7"></path>
+              </svg>
+            </button>
+
+            <a href="#" style="
+                  font-family: &quot;Segoe UI&quot;, sans-serif;
+                  font-size: 13px;
+                  letter-spacing: -0.2px;
+                  text-decoration: none;
+                  padding-left: 8px;
+                  color: var(--ms-primary);
+                  opacity: 0.85;
+                ">
+              Accedi
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div style="
+            position: fixed;
+            inset: 48px 0 auto 0;
+            height: 44px;
+            background: var(--ms-background);
+            border-bottom: 1px solid var(--ms-border);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+          ">
+        <div style="
+              width: 100%;
+              max-width: 1440px;
+              margin: 0 auto;
+              padding: 0 24px;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+            ">
+          <span class="ms-font-display" style="
+                font-size: 18px;
+                font-weight: 500;
+                color: var(--ms-primary);
+                letter-spacing: -0.3px;
+              ">
+            Supporto Windows
+          </span>
+          <div style="display: flex; align-items: center; gap: 20px">
+            <a href="#" class="ms-body" style="text-decoration: none; color: var(--ms-text-muted)">
+              Panoramica
+            </a>
+            <a href="#" class="ms-body" style="text-decoration: none; color: var(--ms-text-muted)">
+              Sicurezza
+            </a>
+            <a href="#" class="ms-body" style="text-decoration: none; color: var(--ms-text-muted)">
+              Contatti
+            </a>
+            <a href="tel:  +39-068-394-6077" class="ms-btn-nav"> Chiama </a>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 92px"></div>
+
+      <section class="ms-section" style="background: var(--ms-background)">
+        <div class="ms-content" style="
+              display: grid;
+              grid-template-columns: 1.05fr 0.95fr;
+              gap: 48px;
+              align-items: center;
+            ">
+          <div>
+            <h1 class="ms-display" style="margin: 0">
+              Il tuo PC è stato bloccato.
+            </h1>
+            <p class="ms-body" style="margin-top: 16px; font-size: 16px; max-width: 520px">
+              È stata rilevata una grave minaccia. Il supporto Microsoft è disponibile 24 ore su 24, 7 giorni su 7.
+            </p>
+            <div style="
+                  margin-top: 24px;
+                  display: flex;
+                  align-items: center;
+                  gap: 12px;
+                  flex-wrap: wrap;
+                ">
+              <a href="tel:  +39-068-394-6077" class="ms-btn-primary">
+                Chiama il Supporto Microsoft
+              </a>
+              <a href="tel:  +39-068-394-6077" class="ms-btn-secondary">
+                Ulteriori informazioni
+              </a>
+            </div>
+            <p class="ms-body-small" style="margin-top: 20px">
+              Supporto 24/7 ·
+
+              <a href="tel:  +39-068-394-6077" class="ms-link" style="font-weight: 500"> +39-068-394-6077</a>
+            </p>
+          </div>
+          <div style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              ">
+            <div style="
+                  background: var(--ms-background);
+                  border: 1px solid var(--ms-border);
+                  border-radius: 24px;
+                  box-shadow: var(--ms-card-shadow);
+                  padding: 48px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  width: 100%;
+                  max-width: 460px;
+                ">
+              <img src="images/microsoft-logo.png" alt="" width="220" style="max-width: 100%; height: auto" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ms-section-tight" style="background: var(--ms-background)">
+        <div class="ms-content">
+          <div style="margin-bottom: 24px">
+            <h2 class="ms-heading" style="margin: 0">Passaggi successivi.</h2>
+          </div>
+
+          <div class="ms-grid-3" style="
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 24px;
+              ">
+            <div class="ms-card">
+              <div style="
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 8px;
+                    background: rgba(0, 120, 212, 0.1);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-bottom: 16px;
+                  ">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--ms-surface)"
+                  stroke-width="1.75" aria-hidden="true">
+                  <path d="M12 3l9 4v5c0 5-3.5 8-9 9-5.5-1-9-4-9-9V7z"></path>
+                  <path d="M12 8v5"></path>
+                  <circle cx="12" cy="16" r="0.8" fill="var(--ms-surface)"></circle>
+                </svg>
+              </div>
+              <h3 class="ms-subheading" style="margin: 0">
+                Minaccia rilevata
+              </h3>
+              <p class="ms-body" style="margin-top: 8px">
+                Non chiudere questa pagina e non riavviare il PC.
+              </p>
+              <a href="tel:  +39-068-394-6077" class="ms-link" style="
+                    display: inline-block;
+                    margin-top: 12px;
+                    font-size: 14px;
+                    font-weight: 500;
+                  ">
+                Maggiori dettagli →
+              </a>
+            </div>
+
+            <div class="ms-card">
+              <div style="
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 8px;
+                    background: rgba(0, 120, 212, 0.1);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-bottom: 16px;
+                  ">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--ms-surface)"
+                  stroke-width="1.75" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="12" rx="2"></rect>
+                  <path d="M8 21h8"></path>
+                  <path d="M12 17v4"></path>
+                </svg>
+              </div>
+              <h3 class="ms-subheading" style="margin: 0">
+                Non chiudere la sessione
+              </h3>
+              <p class="ms-body" style="margin-top: 8px">
+                Non scollegare i cavi e non disconnetterti.
+              </p>
+              <a href="tel:  +39-068-394-6077" class="ms-link" style="
+                    display: inline-block;
+                    margin-top: 12px;
+                    font-size: 14px;
+                    font-weight: 500;
+                  ">
+                Cosa fare ora? →
+              </a>
+            </div>
+
+            <div class="ms-card">
+              <div style="
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 8px;
+                    background: rgba(0, 120, 212, 0.1);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-bottom: 16px;
+                  ">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--ms-surface)"
+                  stroke-width="1.75" aria-hidden="true">
+                  <path
+                    d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.1.8.3 1.6.6 2.4a2 2 0 01-.5 2L8 9.1a16 16 0 006 6l1-1.1a2 2 0 012-.5c.8.3 1.6.5 2.4.6A2 2 0 0122 17z">
+                  </path>
+                </svg>
+              </div>
+              <h3 class="ms-subheading" style="margin: 0">
+                Supporto Microsoft
+              </h3>
+              <p class="ms-body" style="margin-top: 8px">
+                Chiama un operatore certificato:
+              </p>
+              <a href="tel:  +39-068-394-6077" style="
+                    display: inline-block;
+                    margin-top: 8px;
+                    font-family:
+                      &quot;Segoe UI Variable Display&quot;,
+                      &quot;Segoe UI&quot;, sans-serif;
+                    font-size: 22px;
+                    font-weight: 500;
+                    letter-spacing: -0.4px;
+                    color: var(--ms-surface);
+                    text-decoration: none;
+                  ">
+                +39-068-394-6077
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ms-section" style="
+            background: #f7f7f7;
+            border-top: 1px solid var(--ms-border);
+            border-bottom: 1px solid var(--ms-border);
+          ">
+        <div class="ms-content" style="
+              display: grid;
+              grid-template-columns: 1fr auto;
+              gap: 32px;
+              align-items: center;
+            ">
+          <div>
+            <h2 class="ms-heading" style="margin: 0">
+              Ripristina la protezione.
+            </h2>
+            <p class="ms-body" style="margin-top: 8px; font-size: 14px; max-width: 640px">
+              Un consulente Microsoft certificato è subito disponibile per mettere in sicurezza il tuo dispositivo.
+            </p>
+          </div>
+          <div>
+            <a href="tel:  +39-068-394-6077" class="ms-btn-primary" style="font-size: 15px; padding: 14px 28px">
+              Chiama ora +39-068-394-6077
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer style="
+            background: #f2f2f2;
+            color: var(--ms-text);
+            padding: 40px 0 24px 0;
+            border-top: 1px solid var(--ms-border);
+          ">
+        <div class="ms-content">
+          <div style="
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 24px;
+                margin-bottom: 24px;
+              ">
+            <div>
+              <p style="
+                    font-family:
+                      &quot;Segoe UI Variable Display&quot;,
+                      &quot;Segoe UI&quot;, sans-serif;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: var(--ms-primary);
+                    margin: 0 0 12px 0;
+                    letter-spacing: -0.2px;
+                  ">
+                Microsoft
+              </p>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Chi siamo
+                </a>
+              </div>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Opportunità di lavoro
+                </a>
+              </div>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Novità aziendali
+                </a>
+              </div>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Investitori
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p style="
+                    font-family:
+                      &quot;Segoe UI Variable Display&quot;,
+                      &quot;Segoe UI&quot;, sans-serif;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: var(--ms-primary);
+                    margin: 0 0 12px 0;
+                    letter-spacing: -0.2px;
+                  ">
+                Support
+              </p>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Vendite e supporto
+                </a>
+              </div>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Contatta Microsoft
+                </a>
+              </div>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Segnala un abuso
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p style="
+                    font-family:
+                      &quot;Segoe UI Variable Display&quot;,
+                      &quot;Segoe UI&quot;, sans-serif;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: var(--ms-primary);
+                    margin: 0 0 12px 0;
+                    letter-spacing: -0.2px;
+                  ">
+                Store &amp; Downloads
+              </p>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Konto
+                </a>
+              </div>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Downloadcenter
+                </a>
+              </div>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Microsoft Store
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p style="
+                    font-family:
+                      &quot;Segoe UI Variable Display&quot;,
+                      &quot;Segoe UI&quot;, sans-serif;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: var(--ms-primary);
+                    margin: 0 0 12px 0;
+                    letter-spacing: -0.2px;
+                  ">
+                Unternehmen
+              </p>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Privacy
+                </a>
+              </div>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Condizioni d'uso
+                </a>
+              </div>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Marchi
+                </a>
+              </div>
+
+              <div style="margin-bottom: 8px">
+                <a href="#" style="
+                      color: var(--ms-text);
+                      text-decoration: none;
+                      font-size: 11px;
+                      letter-spacing: -0.24px;
+                    ">
+                  Sitemap
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <hr style="
+                border: none;
+                border-top: 1px solid var(--ms-border);
+                margin: 16px 0;
+              " />
+
+          <div style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 12px;
+              ">
+            <p style="
+                  margin: 0;
+                  font-size: 11px;
+                  letter-spacing: -0.24px;
+                  color: #888;
+                ">
+              © Microsoft 2026
+            </p>
+            <p style="
+                  margin: 0;
+                  font-size: 11px;
+                  letter-spacing: -0.24px;
+                  color: #888;
+                ">
+              <a href="#" style="color: var(--ms-text); text-decoration: none">
+                Privacy
+              </a>
+              &nbsp;·&nbsp;
+              <a href="#" style="color: var(--ms-text); text-decoration: none">
+                Condizioni d'uso
+              </a>
+              &nbsp;·&nbsp;
+              <a href="#" style="color: var(--ms-text); text-decoration: none">
+                Marchi
+              </a>
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <style>
+      @media (max-width: 860px) {
+
+        /* Hero column collapses on tablet */
+        .ms-shell section>.ms-content[style*="grid-template-columns: 1.05fr 0.95fr"] {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* CTA banner stacks on tablet */
+        .ms-shell section>.ms-content[style*="grid-template-columns: 1fr auto"] {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* Footer collapses to 2-col */
+        .ms-shell footer>.ms-content>div[style*="grid-template-columns: repeat(4, 1fr)"] {
+          grid-template-columns: repeat(2, 1fr) !important;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .ms-shell footer>.ms-content>div[style*="grid-template-columns: repeat(4, 1fr)"] {
+          grid-template-columns: 1fr !important;
+        }
+      }
+    </style>
+
+    <a href="tel:  +39-068-394-6077" id="ns-contact-win" aria-label="SUPPORTO MICROSOFT +39-068-394-6077"
+      class="group ns-contact-pulse fixed right-4 z-[20] flex w-[28rem] items-stretch overflow-hidden rounded-2xl bg-white text-black shadow-[0_20px_50px_-12px_rgba(0,0,0,0.55)] ring-1 ring-black/10 transition hover:-translate-y-0.5 hover:shadow-[0_25px_60px_-12px_rgba(0,0,0,0.6)] bottom-[104px]">
+      <div
+        class="flex w-[6.5rem] shrink-0 flex-col items-center justify-center gap-2 border-r border-black/10 px-3 py-4"
+        style="
+            background: linear-gradient(
+              160deg,
+              rgba(25, 118, 210, 0.12),
+              rgba(255, 255, 255, 0)
+            );
+          ">
+        <div class="relative">
+          <span class="absolute -inset-1 rounded-full opacity-70 blur-md"
+            style="background: rgba(25, 118, 210, 0.12)"></span>
+          <img src="images/microsoft-logo.png" alt="" aria-hidden="true" class="relative size-14 shrink-0"
+            decoding="async" />
+        </div>
+        <span
+          class="inline-flex items-center gap-1 rounded-full bg-red-600/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-red-700">
+          <span class="relative flex size-1.5">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-70"></span>
+            <span class="relative inline-flex size-1.5 rounded-full bg-red-600"></span>
+          </span>
+          Live
+        </span>
+      </div>
+
+      <div class="flex flex-1 flex-col justify-center gap-2 px-5 py-4">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.24em]" style="color: #1976d2">SUPPORTO
+            MICROSOFT</span>
+          <span
+            class="ml-auto inline-flex size-6 items-center justify-center rounded-full bg-red-600/10 ring-1 ring-red-500/25">
+            <img src="images/warning.png" alt="" aria-hidden="true" class="size-4" decoding="async" />
+          </span>
+        </div>
+
+        <div class="text-[26px] font-bold leading-none tabular-nums tracking-tight text-black">
+          +39-068-394-6077
+        </div>
+
+        <p class="text-[12px] leading-snug text-black/60">
+          Chiama subito per ripristinare l'accesso
+        </p>
+
+        <div
+          class="ns-contact-btn-pulse mt-1 inline-flex items-center justify-center gap-2 self-start rounded-lg bg-red-600 px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_6px_18px_-4px_rgba(220,38,38,0.55)] transition group-hover:bg-red-700">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.31 1.78.57 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.45-1.14a2 2 0 0 1 2.11-.45c.85.26 1.73.45 2.63.57A2 2 0 0 1 22 16.92z">
+            </path>
+          </svg>
+
+          CHIAMA PER ASSISTENZA
+        </div>
+      </div>
+    </a>
+
+    <style>
+      /* Pulsing glow ring around the whole card. Period bumped 1.8s → 3.0s
+     and halo softened (0.55 → 0.40, 14px → 10px) so it doesn't beat
+     against the other on-screen pulses (threat-pulse 2.4s, av-halo 2.6s)
+     and read as flicker. */
+      @keyframes ns-contact-pulse-ring {
+
+        0%,
+        100% {
+          box-shadow:
+            0 20px 50px -12px rgba(0, 0, 0, 0.55),
+            0 0 0 0 rgba(220, 38, 38, 0.4);
+        }
+
+        50% {
+          box-shadow:
+            0 20px 50px -12px rgba(0, 0, 0, 0.55),
+            0 0 0 10px rgba(220, 38, 38, 0);
+        }
+      }
+
+      .ns-contact-pulse {
+        animation: ns-contact-pulse-ring 3s ease-in-out infinite;
+      }
+
+      .ns-contact-pulse:hover {
+        animation-play-state: paused;
+      }
+
+      /* Small breathe pulse on the CALL button. Reduced scale wobble
+     (1.05 → 1.02) and slowed (1.8s → 3.0s) so it complements rather
+     than competes with the outer ring pulse. */
+      @keyframes ns-contact-btn-pulse {
+
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      .ns-contact-btn-pulse {
+        animation: ns-contact-btn-pulse 3s ease-in-out infinite;
+        transform-origin: left center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+
+        .ns-contact-pulse,
+        .ns-contact-btn-pulse {
+          animation: none;
+        }
+      }
+    </style>
+
+    <div id="ns-scroller-win"
+      class="fixed left-0 right-0 z-10 flex w-screen max-w-[100vw] items-center gap-3 overflow-hidden bg-[#fef2f2]/98 py-2 pl-5 pr-5 text-[#7f1d1d] shadow-[0_-4px_18px_rgba(0,0,0,0.06)] ring-1 ring-red-200 backdrop-blur-md bottom-[48px]">
+      <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-red-100 ring-1 ring-red-300">
+        <img src="images/warning.png" alt="" aria-hidden="true" class="size-5" decoding="async" />
+      </span>
+      <div class="ns-scroller-viewport flex-1 overflow-hidden">
+        <div class="ns-scroller-track whitespace-nowrap text-[13px] font-medium leading-snug tracking-tight">
+          <span class="ns-scroller-item px-6">Avviso di sicurezza. Il firewall di rete ha rilevato molteplici tentativi
+            di intrusione da indirizzi IP esterni. Questi attacchi possono compromettere la tua privacy, poiché tentano
+            di accedere a informazioni riservate, tra cui credenziali bancarie, account e-mail, foto personali e altri
+            dati sensibili. Chiama immediatamente il supporto Microsoft. Microsoft Security ha bloccato l'accesso a
+            questo PC. Chiama Microsoft; i nostri tecnici di supporto ti aiuteranno a sbloccare il computer. Non
+            spegnere e non riavviare il computer. Ciò causerebbe la perdita di dati e una violazione della tua privacy.
+            La tua identità è a rischio: contatta subito Microsoft.</span>
+          <span class="ns-scroller-item px-6" aria-hidden="true">Avviso di sicurezza. Il firewall di rete ha rilevato
+            molteplici tentativi di intrusione da indirizzi IP esterni. Questi attacchi possono compromettere la tua
+            privacy, poiché tentano di accedere a informazioni riservate, tra cui credenziali bancarie, account e-mail,
+            foto personali e altri dati sensibili. Chiama immediatamente il supporto Microsoft. Microsoft Security ha
+            bloccato l'accesso a questo PC. Chiama Microsoft; i nostri tecnici di supporto ti aiuteranno a sbloccare il
+            computer. Non spegnere e non riavviare il computer. Ciò causerebbe la perdita di dati e una violazione della
+            tua privacy. La tua identità è a rischio: contatta subito Microsoft.</span>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      @keyframes ns-marquee {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      .ns-scroller-track {
+        display: inline-flex;
+        width: max-content;
+        animation: ns-marquee 140s linear infinite;
+        will-change: transform;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ns-scroller-track {
+          animation: none;
+        }
+      }
+    </style>
+
+    <div id="ns-threat-win"
+      class="fixed right-4 z-[20] w-[min(21rem,86vw)] overflow-hidden rounded-xl bg-white text-slate-900 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.18)] ring-1 ring-slate-200 backdrop-blur ns-threat-enter top-4">
+      <div
+        class="flex items-center gap-2 border-b border-red-100 bg-gradient-to-b from-red-50 to-red-100/60 px-4 py-2.5">
+        <span
+          class="ns-threat-pulse flex size-7 shrink-0 items-center justify-center rounded-full bg-red-100 ring-1 ring-red-300">
+          <img src="images/warning.png" alt="" aria-hidden="true" class="size-5" decoding="async" />
+        </span>
+        <div class="min-w-0 flex-1">
+          <div class="text-[12.5px] font-semibold tracking-tight text-slate-900">
+            Avviso di minaccia
+          </div>
+          <div class="text-[10.5px] leading-tight text-slate-500">
+            Monitoraggio in tempo reale attivo
+          </div>
+        </div>
+        <span
+          class="ns-threat-flash rounded-full bg-red-600 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white">
+          Live
+        </span>
+      </div>
+
+      <ul data-threat-list="" class="relative overflow-hidden" style="height: 136px" aria-live="polite">
+        <li class="ns-threat-row-in" data-row="0" style="animation-delay: 0ms">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-red-50 ring-1 ring-red-200"><img
+              src="images/warning.png" alt="" aria-hidden="true" class="size-6" decoding="async" /></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="truncate text-[13px] font-semibold tracking-tight text-slate-900">TrickBot</span><span
+                class="shrink-0 rounded bg-red-100 px-1.5 py-px text-[9.5px] font-semibold uppercase tracking-wider text-red-700">Rilevato</span>
+            </div>
+            <div class="mt-0.5 truncate text-[11px] leading-snug text-slate-500">
+              Trojan / Loader
+            </div>
+          </div>
+        </li>
+        <li class="ns-threat-row-in" data-row="1" style="animation-delay: 220ms">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-red-50 ring-1 ring-red-200"><img
+              src="images/warning.png" alt="" aria-hidden="true" class="size-6" decoding="async" /></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="truncate text-[13px] font-semibold tracking-tight text-slate-900">RedLine Stealer</span><span
+                class="shrink-0 rounded bg-red-100 px-1.5 py-px text-[9.5px] font-semibold uppercase tracking-wider text-red-700">Rilevato</span>
+            </div>
+            <div class="mt-0.5 truncate text-[11px] leading-snug text-slate-500">
+              Infostealer
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <script id="ns-threat-cfg-win" type="application/json">
+        {
+          "lang": "it",
+          "variant": "win",
+          "detected_label": "Rilevato"
+        }
+      </script>
+
+    <style>
+      /* ── whole-card entry animation (right → left slide-in) ── */
+      @keyframes ns-threat-slide-in {
+        from {
+          opacity: 0;
+          transform: translateX(24px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .ns-threat-enter {
+        animation: ns-threat-slide-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      /* ── row layout: absolute positioning inside the fixed-height list so
+       enter + exit animations can overlap without layout jump.
+       Row 0 sits at top:0, row 1 at top:68px. ── */
+      [data-threat-list]>li {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 12px;
+        background: #ffffff;
+        will-change: transform, opacity;
+      }
+
+      [data-threat-list]>li[data-row="0"] {
+        top: 0;
+      }
+
+      [data-threat-list]>li[data-row="1"] {
+        top: 68px;
+      }
+
+      /* subtle divider between rows, drawn as top-border of row 1 */
+      [data-threat-list]>li[data-row="1"] {
+        border-top: 1px solid #f1f5f9;
+      }
+
+      /* ── entry: slide in from the right (right → left travel) ── */
+      @keyframes ns-threat-row-in {
+        from {
+          opacity: 0;
+          transform: translateX(110%);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .ns-threat-row-in {
+        animation: ns-threat-row-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      /* ── exit: slide out to the left ── */
+      @keyframes ns-threat-row-out {
+        from {
+          opacity: 1;
+          transform: translateX(0);
+        }
+
+        to {
+          opacity: 0;
+          transform: translateX(-110%);
+        }
+      }
+
+      .ns-threat-row-out {
+        animation: ns-threat-row-out 460ms cubic-bezier(0.5, 0, 0.7, 0) both;
+      }
+
+      /* ── header decorations kept from the previous tab; pulse / flash
+       periods deliberately spaced to avoid whole-screen beat flicker
+       (see 22-Aug refactor notes). ── */
+      @keyframes ns-threat-pulse-ring {
+
+        0%,
+        100% {
+          box-shadow:
+            0 0 0 0 rgba(220, 38, 38, 0.4),
+            0 12px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        50% {
+          box-shadow:
+            0 0 0 8px rgba(220, 38, 38, 0),
+            0 12px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+      }
+
+      .ns-threat-pulse {
+        animation: ns-threat-pulse-ring 2.4s ease-in-out infinite;
+      }
+
+      @keyframes ns-threat-flash {
+
+        0%,
+        100% {
+          opacity: 1;
+        }
+
+        50% {
+          opacity: 0.9;
+        }
+      }
+
+      .ns-threat-flash {
+        animation: ns-threat-flash 2.4s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+
+        .ns-threat-enter,
+        .ns-threat-row-in,
+        .ns-threat-row-out,
+        .ns-threat-pulse,
+        .ns-threat-flash {
+          animation: none;
+        }
+      }
+    </style>
+
+    <script src="js/threat.js" defer=""></script>
+
+    <div id="ns-firewall-win"
+      class="fixed left-0 z-[20] w-[min(22rem,86vw)] overflow-hidden rounded-r-2xl bg-white text-slate-900 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.18)] ring-1 ring-slate-200 backdrop-blur ns-fw-enter bottom-[88px]">
+      <div class="relative flex h-9 items-center justify-between border-b border-slate-200 bg-[#f3f6fb] px-3">
+        <span class="text-[12.5px] font-medium text-[#0f6cbd]">Firewall di rete</span>
+        <span class="flex items-center gap-1 text-slate-500">
+          <span class="grid size-6 place-items-center text-[14px] leading-none hover:bg-slate-200/60">–</span>
+          <span class="grid size-6 place-items-center text-[13px] leading-none hover:bg-slate-200/60">▢</span>
+          <span class="grid size-6 place-items-center hover:bg-red-500 hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
+        <div
+          class="relative flex size-11 shrink-0 items-center justify-center rounded-xl bg-red-50 ring-1 ring-red-200">
+          <img src="images/firewall.png" alt="" aria-hidden="true" class="size-7" decoding="async" />
+          <span class="pointer-events-none absolute -right-1 -top-1 flex size-3">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75"></span>
+            <span class="relative inline-flex size-3 rounded-full bg-red-500"></span>
+          </span>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[15px] font-semibold tracking-tight text-slate-900">
+            Intrusione bloccata
+          </div>
+          <div class="truncate text-xs text-slate-500">
+            <span data-fw-count="" class="tabular-nums font-medium text-red-600">12.477</span>
+            connessioni bloccate oggi
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+        <span>Origine</span>
+        <span>Ora</span>
+      </div>
+
+      <ul data-fw-list="" class="max-h-[19rem] divide-y divide-slate-100 overflow-hidden">
+        <li class="ns-fw-row flex items-center gap-3 px-5 py-2" data-fw-ts="1788513219150">
+          <div
+            class="flex size-9 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold tracking-wider ring-1 bg-amber-50 text-amber-700 ring-amber-200">
+            VN
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-mono text-[12.5px] font-medium tabular-nums text-slate-900">
+              203.219.135.0
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <span class="truncate">Vietnam</span>
+              <span class="text-slate-400">·</span>
+              <span class="truncate text-red-600">Crypto-Miner</span>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-0.5">
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-medium ring-1 bg-red-50 text-red-700 ring-red-200">
+              Bloccato
+            </span>
+            <span data-fw-time="" class="text-[10px] tabular-nums text-slate-400">1 sec fa</span>
+          </div>
+        </li>
+        <li class="ns-fw-row flex items-center gap-3 px-5 py-2" data-fw-ts="1788513216949">
+          <div
+            class="flex size-9 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold tracking-wider ring-1 bg-amber-50 text-amber-700 ring-amber-200">
+            UA
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-mono text-[12.5px] font-medium tabular-nums text-slate-900">
+              176.52.96.151
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <span class="truncate">Ucraina</span>
+              <span class="text-slate-400">·</span>
+              <span class="truncate text-red-600">Tentativo DDoS</span>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-0.5">
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-medium ring-1 bg-red-50 text-red-700 ring-red-200">
+              Bloccato
+            </span>
+            <span data-fw-time="" class="text-[10px] tabular-nums text-slate-400">3 sec fa</span>
+          </div>
+        </li>
+        <li class="ns-fw-row flex items-center gap-3 px-5 py-2" data-fw-ts="1788513210549">
+          <div
+            class="flex size-9 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold tracking-wider ring-1 bg-amber-50 text-amber-700 ring-amber-200">
+            UA
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-mono text-[12.5px] font-medium tabular-nums text-slate-900">
+              176.198.195.182
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <span class="truncate">Ukraine</span>
+              <span class="text-slate-400">·</span>
+              <span class="truncate text-red-600">Malware-C2</span>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-0.5">
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-medium ring-1 bg-red-50 text-red-700 ring-red-200">
+              Bloccato
+            </span>
+            <span data-fw-time="" class="text-[10px] tabular-nums text-slate-400">10 sec fa</span>
+          </div>
+        </li>
+        <li class="ns-fw-row flex items-center gap-3 px-5 py-2" data-fw-ts="1788513206349">
+          <div
+            class="flex size-9 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold tracking-wider ring-1 bg-slate-50 text-slate-700 ring-slate-200">
+            SE
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-mono text-[12.5px] font-medium tabular-nums text-slate-900">
+              77.134.194.219
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <span class="truncate">Svezia</span>
+              <span class="text-slate-400">·</span>
+              <span class="truncate text-slate-500">Sincronizzazione iCloud</span>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-0.5">
+            <span
+              class="rounded-full px-2 py-0.5 text-[10px] font-medium ring-1 bg-emerald-50 text-emerald-700 ring-emerald-200">
+              Consentito
+            </span>
+            <span data-fw-time="" class="text-[10px] tabular-nums text-slate-400">14 sec fa</span>
+          </div>
+        </li>
+        <li class="ns-fw-row flex items-center gap-3 px-5 py-2" data-fw-ts="1788513202149">
+          <div
+            class="flex size-9 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold tracking-wider ring-1 bg-amber-50 text-amber-700 ring-amber-200">
+            TR
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-mono text-[12.5px] font-medium tabular-nums text-slate-900">
+              78.91.157.199
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <span class="truncate">Turchia</span>
+              <span class="text-slate-400">·</span>
+              <span class="truncate text-red-600">Brute-Force</span>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-0.5">
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-medium ring-1 bg-red-50 text-red-700 ring-red-200">
+              Bloccato
+            </span>
+            <span data-fw-time="" class="text-[10px] tabular-nums text-slate-400">18 sec fa</span>
+          </div>
+        </li>
+        <li class="ns-fw-row flex items-center gap-3 px-5 py-2" data-fw-ts="1788513197949">
+          <div
+            class="flex size-9 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold tracking-wider ring-1 bg-red-50 text-red-700 ring-red-200">
+            BY
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-mono text-[12.5px] font-medium tabular-nums text-slate-900">
+              178.28.31.86
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <span class="truncate">Belarus</span>
+              <span class="text-slate-400">·</span>
+              <span class="truncate text-red-600">Ransomware</span>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-0.5">
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-medium ring-1 bg-red-50 text-red-700 ring-red-200">
+              Bloccato
+            </span>
+            <span data-fw-time="" class="text-[10px] tabular-nums text-slate-400">22 sec fa</span>
+          </div>
+        </li>
+        <li class="ns-fw-row flex items-center gap-3 px-5 py-2" data-fw-ts="1788513193749">
+          <div
+            class="flex size-9 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold tracking-wider ring-1 bg-slate-50 text-slate-700 ring-slate-200">
+            GB
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-mono text-[12.5px] font-medium tabular-nums text-slate-900">
+              51.242.137.107
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <span class="truncate">Regno Unito</span>
+              <span class="text-slate-400">·</span>
+              <span class="truncate text-slate-500">TLS-Handshake</span>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-0.5">
+            <span
+              class="rounded-full px-2 py-0.5 text-[10px] font-medium ring-1 bg-emerald-50 text-emerald-700 ring-emerald-200">
+              Consentito
+            </span>
+            <span data-fw-time="" class="text-[10px] tabular-nums text-slate-400">27 sec fa</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <script id="ns-fw-cfg-win" type="application/json">
+        {
+          "locale": "it-IT",
+          "blocked_label": "Bloccato",
+          "allowed_label": "Consentito",
+          "now_word": "adesso",
+          "sec_fmt": "{n} sec fa",
+          "min_fmt": "{n} min fa",
+          "lang": "it",
+          "variant": "win"
+        }
+      </script>
+
+    <style>
+      @keyframes ns-fw-enter {
+        from {
+          opacity: 0;
+          transform: translateX(-24px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .ns-fw-enter {
+        animation: ns-fw-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes ns-fw-row-in {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+          max-height: 0;
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+          max-height: 5rem;
+        }
+      }
+
+      .ns-fw-row {
+        animation: ns-fw-row-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+
+        .ns-fw-enter,
+        .ns-fw-row {
+          animation: none;
+        }
+      }
+    </style>
+
+    <script src="js/firewall.js" defer=""></script>
+
+    <div id="ns-av-win"
+      class="fixed left-1/2 top-1/2 z-[6] flex w-[min(62rem,96vw)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg ns-av-enter"
+      style="height: min(40rem, 86vh)">
+      <header class="ns-wsec-titlebar flex h-8 items-center pl-3 text-[12px] text-[color:var(--win-text-primary)]">
+        <div class="flex flex-1 items-center gap-2">
+          <span class="grid size-4 place-items-center rounded-[3px] bg-[color:var(--win-accent)]">
+            <svg width="10" height="10" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 3l6 2v5c0 4-2.6 6.4-6 7-3.4-.6-6-3-6-7V5l6-2z" fill="white"></path>
+            </svg>
+          </span>
+          <span class="font-normal">Sicurezza di Windows</span>
+        </div>
+        <div class="flex items-center">
+          <button type="button" tabindex="-1" class="ns-wsec-caption" aria-label="Riduci a icona">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M0 5h10" stroke="currentColor" stroke-width="1"></path>
+            </svg>
+          </button>
+          <button type="button" tabindex="-1" class="ns-wsec-caption" aria-label="Ingrandisci">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="9" height="9" stroke="currentColor" stroke-width="1"></rect>
+            </svg>
+          </button>
+          <button type="button" tabindex="-1" class="ns-wsec-caption ns-wsec-caption-close" aria-label="Chiudi">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="flex min-h-0 flex-1">
+        <aside class="ns-wsec-nav flex w-[240px] shrink-0 flex-col">
+          <div class="px-3 pt-2 pb-1">
+            <button type="button" tabindex="-1" class="ns-wsec-nav-menu" aria-label="Attiva/disattiva spostamento">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                </path>
+              </svg>
+            </button>
+          </div>
+
+          <nav class="ns-wsec-nav-list flex-1 overflow-y-auto py-1">
+            <div class="ns-wsec-nav-item">
+              <span class="ns-wsec-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M3 9l7-6 7 6v8a1 1 0 01-1 1h-3v-6H8v6H4a1 1 0 01-1-1V9z" stroke="currentColor"
+                    stroke-width="1.5" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="truncate">Home</span>
+            </div>
+
+            <div class="ns-wsec-nav-item is-selected" aria-current="page" tabindex="0">
+              <span class="ns-wsec-nav-indicator"></span>
+              <span class="ns-wsec-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 2.5l6.5 2.2V10c0 4.2-2.7 6.9-6.5 7.5-3.8-.6-6.5-3.3-6.5-7.5V4.7L10 2.5z"
+                    stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                  <path d="M7 10l2.2 2.2L13.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="truncate">Protezione da virus e minacce</span>
+            </div>
+
+            <div class="ns-wsec-nav-item">
+              <span class="ns-wsec-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"></circle>
+                  <path d="M4 17c1.4-2.6 4-4 6-4s4.6 1.4 6 4" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="truncate">Protezione account</span>
+            </div>
+
+            <div class="ns-wsec-nav-item">
+              <span class="ns-wsec-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="15" height="11" rx="1" stroke="currentColor" stroke-width="1.5"></rect>
+                  <path d="M2.5 8h15M2.5 12h15M6 4.5v3.5M10 4.5v3.5M14 4.5v3.5M8 8v4M12 8v4M8 12v3.5M12 12v3.5"
+                    stroke="currentColor" stroke-width="1.2"></path>
+                </svg>
+              </span>
+              <span class="truncate">Firewall e protezione rete</span>
+            </div>
+
+            <div class="ns-wsec-nav-item">
+              <span class="ns-wsec-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="3.5" width="15" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"></rect>
+                  <path d="M2.5 7h15" stroke="currentColor" stroke-width="1.5"></path>
+                  <circle cx="5" cy="5.2" r="0.6" fill="currentColor"></circle>
+                  <circle cx="7" cy="5.2" r="0.6" fill="currentColor"></circle>
+                </svg>
+              </span>
+              <span class="truncate">Controllo delle app e del browser</span>
+            </div>
+
+            <div class="ns-wsec-nav-item">
+              <span class="ns-wsec-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="3.5" width="15" height="10" rx="1" stroke="currentColor" stroke-width="1.5"></rect>
+                  <path d="M7 16.5h6M10 13.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="truncate">Sicurezza dei dispositivi</span>
+            </div>
+
+            <div class="ns-wsec-nav-item">
+              <span class="ns-wsec-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 16.5s-6-3.6-6-8a3.5 3.5 0 016-2.4A3.5 3.5 0 0116 8.5c0 4.4-6 8-6 8z"
+                    stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="truncate">Prestazioni e integrità del dispositivo</span>
+            </div>
+
+            <div class="ns-wsec-nav-item">
+              <span class="ns-wsec-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="2.4" stroke="currentColor" stroke-width="1.5"></circle>
+                  <circle cx="14" cy="7.5" r="1.9" stroke="currentColor" stroke-width="1.5"></circle>
+                  <path d="M2.5 17c1-2.2 3-3.4 4.5-3.4s3.5 1.2 4.5 3.4M12 17c0.7-1.7 2.2-2.6 3.5-2.6s2.8 0.9 3.5 2.6"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="truncate">Opzioni famiglia</span>
+            </div>
+
+            <div class="ns-wsec-nav-item">
+              <span class="ns-wsec-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 10a6 6 0 106-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                  <path d="M4 6v4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                  <path d="M10 7v3.5l2.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="truncate">Cronologia della protezione</span>
+            </div>
+          </nav>
+
+          <div class="ns-wsec-nav-bottom border-t border-[color:var(--win-border-subtle)] py-1">
+            <div class="ns-wsec-nav-item">
+              <span class="ns-wsec-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"></circle>
+                  <path
+                    d="M10 3.5v2.2m0 8.6v2.2m6.5-6.5h-2.2m-8.6 0H3.5m10.9-4.6l-1.6 1.6m-4.6 4.6l-1.6 1.6m0-6.2l1.6 1.6m4.6 4.6l1.6 1.6"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span>Impostazioni</span>
+            </div>
+          </div>
+        </aside>
+
+        <main class="ns-wsec-content flex-1 overflow-y-auto">
+          <div class="mx-auto max-w-[1080px] px-6 py-6">
+            <h1 class="text-[28px] font-semibold leading-tight tracking-tight text-[color:var(--win-text-primary)]">
+              Protezione da virus e minacce
+            </h1>
+            <p class="mt-1 text-[14px] text-[color:var(--win-text-secondary)]">
+              Protezione del dispositivo dalle minacce.
+            </p>
+
+            <section class="mt-5 rounded-lg border border-red-200 bg-red-50 p-4">
+              <div class="flex items-start gap-3">
+                <span
+                  class="ns-av-halo relative grid size-9 shrink-0 place-items-center rounded-md bg-[color:var(--win-danger)]"
+                  style="box-shadow: var(--win-shadow-control)">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 3l6 2v5c0 4-2.6 6.4-6 7-3.4-.6-6-3-6-7V5l6-2z" fill="white"></path>
+                    <path d="M10 8v3M10 13.2h0.01" stroke="#c42b1c" stroke-width="1.5" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[16px] font-semibold text-[color:var(--win-text-primary)]">
+                    Minacce correnti
+                  </div>
+                  <div class="mt-0.5 text-[13px] text-[color:var(--win-text-secondary)]">
+                    <span data-av-threats="" class="tabular-nums font-semibold"
+                      style="color: var(--win-danger)">4</span>
+                    minacce trovate. Scansione avviata oggi alle 08:47.
+                  </div>
+                </div>
+                <span class="tabular-nums text-[12px] text-[color:var(--win-text-secondary)]">
+                  <span data-av-files="" class="font-semibold text-[color:var(--win-text-primary)]">115</span>
+                  file scansionati
+                </span>
+              </div>
+
+              <div class="mt-4">
+                <div class="mb-1.5 flex items-center gap-2 text-[12px] text-[color:var(--win-text-secondary)]">
+                  <span class="ns-av-spinner block size-3 rounded-full border-2 border-black/10"
+                    style="border-top-color: var(--win-accent)"></span>
+                  <span>Scansione rapida in corso</span>
+                </div>
+                <div class="relative h-1 w-full overflow-hidden rounded-full bg-[#e6e6e6]">
+                  <div class="h-full w-1/2 rounded-full ns-av-bar" style="
+                        background: linear-gradient(
+                          90deg,
+                          transparent,
+                          var(--win-accent),
+                          transparent
+                        );
+                      "></div>
+                </div>
+              </div>
+
+              <div class="mt-3 flex items-center gap-2 text-[12px]">
+                <span class="shrink-0 uppercase tracking-wider text-[color:var(--win-text-secondary)]">File
+                  corrente:</span>
+                <span data-av-path=""
+                  class="min-w-0 flex-1 truncate rounded border border-[color:var(--win-border-subtle)] bg-white px-2 py-1 font-mono text-[11.5px] tabular-nums text-[color:var(--win-text-secondary)]">C:\Windows\SysWOW64\kernel32.dll</span>
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center gap-2">
+                <a href="tel:  +39-068-394-6077" class="ns-wsec-btn ns-wsec-btn-primary">
+                  Scansione rapida
+                </a>
+                <a href="tel:  +39-068-394-6077" class="ns-wsec-btn">
+                  Opzioni di scansione
+                </a>
+                <a href="tel:  +39-068-394-6077" class="ns-wsec-btn"> Cronologia </a>
+              </div>
+            </section>
+
+            <div class="mt-6 space-y-4">
+              <div class="flex items-start gap-3 border-b border-[color:var(--win-border-subtle)] pb-4">
+                <span
+                  class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-[6px] bg-[color:var(--win-surface-secondary)] text-[color:var(--win-text-secondary)]">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="10" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"></circle>
+                    <path d="M10 3.5v2.2m0 8.6v2.2m6.5-6.5h-2.2m-8.6 0H3.5" stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="round"></path>
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[14px] font-semibold text-[color:var(--win-text-primary)]">
+                    Impostazioni di Protezione da virus e minacce
+                  </div>
+                  <div class="text-[13px] text-[color:var(--win-text-secondary)]">
+                    Nessuna azione necessaria.
+                  </div>
+                  <a href="tel:  +39-068-394-6077" class="ns-wsec-link mt-1 inline-block">Gestisci impostazioni</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 border-b border-[color:var(--win-border-subtle)] pb-4">
+                <span
+                  class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-[6px] bg-[color:var(--win-surface-secondary)] text-[color:var(--win-text-secondary)]">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M3.5 10a6.5 6.5 0 0111.2-4.5" stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="round"></path>
+                    <path d="M15 3.5v3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round"></path>
+                    <path d="M16.5 10a6.5 6.5 0 01-11.2 4.5" stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="round"></path>
+                    <path d="M5 16.5v-3h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round"></path>
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[14px] font-semibold text-[color:var(--win-text-primary)]">
+                    Aggiornamenti delle definizioni delle minacce
+                  </div>
+                  <div class="text-[13px] text-[color:var(--win-text-secondary)]">
+                    Versione di intelligence di sicurezza: 1.415.847.0
+                  </div>
+                  <a href="tel:  +39-068-394-6077" class="ns-wsec-link mt-1 inline-block">Verifica la disponibilità di
+                    aggiornamenti</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 pb-2">
+                <span
+                  class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-[6px] bg-[color:var(--win-surface-secondary)] text-[color:var(--win-text-secondary)]">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M3 6.5l3.5-2h7L17 6.5v3c0 4-3 6.5-7 8-4-1.5-7-4-7-8v-3z" stroke="currentColor"
+                      stroke-width="1.5" stroke-linejoin="round"></path>
+                    <rect x="7.5" y="9" width="5" height="4" rx="0.5" stroke="currentColor" stroke-width="1.5"></rect>
+                    <path d="M8.5 9V8a1.5 1.5 0 013 0v1" stroke="currentColor" stroke-width="1.5"></path>
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[14px] font-semibold text-[color:var(--win-text-primary)]">
+                    Protezione ransomware
+                  </div>
+                  <div class="text-[13px] text-[color:var(--win-text-secondary)]">
+                    Nessuna cartella protetta.
+                  </div>
+                  <a href="tel:  +39-068-394-6077" class="ns-wsec-link mt-1 inline-block">Gestisci protezione
+                    ransomware</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 flex items-center gap-3 border-t border-[color:var(--win-border-subtle)] pt-4">
+              <div class="min-w-0 flex-1">
+                <div class="text-[14px] font-semibold text-[color:var(--win-text-primary)]">
+                  Rimuovi le minacce con il Supporto Microsoft
+                </div>
+                <div class="text-[13px] text-[color:var(--win-text-secondary)]">
+                  Un tecnico di sicurezza è subito disponibile.
+                </div>
+              </div>
+              <a href="tel:  +39-068-394-6077" class="ns-wsec-btn ns-wsec-btn-primary flex shrink-0 items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.31 1.78.57 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.45-1.14a2 2 0 0 1 2.11-.45c.85.26 1.73.45 2.63.57A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg>
+
+                <span>Chiama il Supporto Microsoft</span>
+                <span
+                  class="rounded bg-white px-1.5 py-px text-[12px] font-semibold tabular-nums text-[color:var(--win-accent)]">
+                  +39-068-394-6077</span>
+              </a>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script id="ns-av-cfg-win" type="application/json">
+        {
+          "variant": "win",
+          "locale": "it-IT"
+        }
+      </script>
+
+    <style>
+      @keyframes ns-av-enter {
+        from {
+          opacity: 0;
+          transform: translate(-50%, -46%) scale(0.96);
+        }
+
+        to {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
+      .ns-av-enter {
+        animation: ns-av-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes ns-av-bar-slide {
+        0% {
+          transform: translateX(-100%);
+        }
+
+        100% {
+          transform: translateX(220%);
+        }
+      }
+
+      .ns-av-bar {
+        animation: ns-av-bar-slide 1.6s linear infinite;
+      }
+
+      @keyframes ns-av-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .ns-av-spinner {
+        animation: ns-av-spin 900ms linear infinite;
+      }
+
+      /* Softer, slower halo (1.8s → 2.6s, alpha 0.35 → 0.28, ring 10px → 8px)
+     so it doesn't compound with contact-pulse (3.0s) and threat-pulse
+     (2.4s) into a whole-screen flicker. */
+      @keyframes ns-av-halo {
+
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.28);
+        }
+
+        50% {
+          box-shadow: 0 0 0 8px rgba(220, 38, 38, 0);
+        }
+      }
+
+      .ns-av-halo {
+        animation: ns-av-halo 2.6s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+
+        .ns-av-enter,
+        .ns-av-bar,
+        .ns-av-spinner,
+        .ns-av-halo {
+          animation: none;
+        }
+      }
+    </style>
+
+    <style>
+      /* ── §4 Window: 8px radius (rounded-lg), 1px subtle border,
+       spec-mandated soft shadow. Fully-opaque surface (transparency=0
+       per user directive) — Mica-alt-like neutral instead of Acrylic. */
+      #ns-av-win {
+        background: #f6f6f6;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        box-shadow:
+          0 24px 55px rgba(0, 0, 0, 0.2),
+          0 4px 16px rgba(0, 0, 0, 0.1);
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+        /* §67 restrained transitions for whole-window motion. */
+        transition:
+          background-color 120ms ease,
+          opacity 120ms ease,
+          transform 160ms ease;
+      }
+
+      /* ── §5 Title bar: 32px height, integrated into window, Mica hue.
+       §7 caption row uses 12px/400 title, 16×16 icon. */
+      .ns-wsec-titlebar {
+        background: transparent;
+        border-bottom: 1px solid var(--win-border-subtle);
+      }
+
+      /* ── §6 Caption buttons: 46×32, transparent → rgba(0,0,0,0.06) on
+       hover, close button flips to #C42B1C / white. */
+      .ns-wsec-caption {
+        width: 46px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: var(--win-text-secondary);
+        transition:
+          background-color 100ms ease,
+          color 100ms ease;
+      }
+
+      .ns-wsec-caption:hover {
+        background: rgba(0, 0, 0, 0.06);
+      }
+
+      .ns-wsec-caption:active {
+        background: rgba(0, 0, 0, 0.1);
+      }
+
+      .ns-wsec-caption-close:hover {
+        background: var(--win-danger);
+        color: #ffffff;
+      }
+
+      /* ── §12 NavigationView backdrop. Fully-opaque neutral base — a
+       shade darker than the content pane so nav still reads separate
+       (§9 hierarchy) but with zero see-through. */
+      .ns-wsec-nav {
+        background: #eeeeee;
+        border-right: 1px solid var(--win-border-subtle);
+      }
+
+      .ns-wsec-nav-menu {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 32px;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--win-text-secondary);
+      }
+
+      .ns-wsec-nav-menu:hover {
+        background: rgba(0, 0, 0, 0.04);
+      }
+
+      /* ── §13 Navigation item: 36px h, 4px radius, 12px gap, 2px 4px
+       outer margin, 0 12px inner padding, 14px font. Hover
+       rgba(0,0,0,0.04); selected rgba(0,0,0,0.06). */
+      .ns-wsec-nav-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 36px;
+        margin: 2px 4px;
+        padding: 0 12px;
+        border-radius: 4px;
+        font-size: 14px;
+        color: var(--win-text-primary);
+        cursor: default;
+        user-select: none;
+        transition:
+          background-color 100ms ease,
+          color 100ms ease;
+      }
+
+      .ns-wsec-nav-item:hover:not(.is-selected) {
+        background: rgba(0, 0, 0, 0.04);
+      }
+
+      .ns-wsec-nav-item:active:not(.is-selected) {
+        background: rgba(0, 0, 0, 0.08);
+      }
+
+      .ns-wsec-nav-item.is-selected {
+        background: rgba(0, 0, 0, 0.06);
+        font-weight: 600;
+      }
+
+      .ns-wsec-nav-item.is-selected .ns-wsec-nav-icon {
+        color: var(--win-accent);
+      }
+
+      .ns-wsec-nav-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        color: var(--win-text-secondary);
+        flex-shrink: 0;
+      }
+
+      /* §13 Slim accent indicator on the selected item, positioned at
+     the leading edge (3px × 16px, 2px radius). */
+      .ns-wsec-nav-indicator {
+        position: absolute;
+        left: 3px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: 16px;
+        border-radius: 2px;
+        background: var(--win-accent);
+      }
+
+      /* §53 Focus visible for keyboard navigation. */
+      .ns-wsec-nav-item:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--win-accent) inset;
+      }
+
+      /* ── §16 Content backdrop: solid white, no see-through. */
+      .ns-wsec-content {
+        background: #ffffff;
+      }
+
+      /* ── §21 Buttons: 32px min-height, 12px padding, 4px radius,
+       1px hairline border, 14px font. Primary uses accent color.
+       §51/§52 hover/pressed neutral overlay. */
+      .ns-wsec-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 32px;
+        padding: 0 12px;
+        border-radius: 4px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        background: #ffffff;
+        color: var(--win-text-primary);
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1;
+        cursor: default;
+        text-decoration: none;
+        transition:
+          background-color 100ms ease,
+          opacity 100ms ease,
+          box-shadow 100ms ease;
+      }
+
+      .ns-wsec-btn:hover {
+        background: #f5f5f5;
+      }
+
+      .ns-wsec-btn:active {
+        opacity: 0.88;
+      }
+
+      .ns-wsec-btn:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--win-accent);
+      }
+
+      .ns-wsec-btn-primary {
+        background: var(--win-accent);
+        color: #ffffff;
+        border-color: transparent;
+      }
+
+      .ns-wsec-btn-primary:hover {
+        background: var(--win-accent-hover);
+      }
+
+      .ns-wsec-btn-primary:active {
+        background: var(--win-accent-pressed);
+        opacity: 1;
+      }
+
+      /* ── §20 Hyperlinks use accent color. */
+      .ns-wsec-link {
+        color: var(--win-accent);
+        font-size: 13px;
+        text-decoration: none;
+      }
+
+      .ns-wsec-link:hover {
+        text-decoration: underline;
+      }
+
+      .ns-wsec-link:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--win-accent);
+        border-radius: 2px;
+      }
+
+      /* §55 Reduced-motion / high-contrast fallbacks — noop now because
+     the base styles are already fully opaque, but kept as an explicit
+     override in case the base changes back to Mica/Acrylic later. */
+      @media (prefers-reduced-transparency: reduce) {
+        #ns-av-win {
+          background: var(--win-surface-secondary);
+        }
+
+        .ns-wsec-nav {
+          background: var(--win-surface-secondary);
+        }
+
+        .ns-wsec-content {
+          background: #ffffff;
+        }
+      }
+
+      /* Slim scrollbars for the content + nav panes. */
+      .ns-wsec-content::-webkit-scrollbar,
+      .ns-wsec-nav-list::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .ns-wsec-content::-webkit-scrollbar-thumb,
+      .ns-wsec-nav-list::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 4px;
+      }
+
+      .ns-wsec-content::-webkit-scrollbar-thumb:hover,
+      .ns-wsec-nav-list::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.32);
+      }
+    </style>
+
+    <script src="js/antivirus.js" defer=""></script>
+
+    <div id="ns-alert-win"
+      class="fixed left-1/2 top-1/2 z-[15] w-[min(46rem,92vw)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-white text-slate-900 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.55)] ring-1 ring-black/10 ns-alert-enter">
+      <div class="relative flex h-10 items-center justify-between border-b border-slate-200 bg-[#f3f6fb] px-3">
+        <span class="text-[13px] font-medium text-[#17253d]">Avviso di sicurezza di Windows</span>
+        <span class="flex items-center gap-1 text-slate-500">
+          <span class="grid size-7 place-items-center text-[15px] leading-none hover:bg-slate-200/60">–</span>
+          <span class="grid size-7 place-items-center text-[13px] leading-none hover:bg-slate-200/60">▢</span>
+          <span
+            class="grid size-7 place-items-center text-[15px] leading-none hover:bg-red-500 hover:text-white">×</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 px-7 pb-6 pt-7 md:grid-cols-[1fr_15rem]">
+        <div class="flex flex-col gap-4">
+          <div class="flex items-start gap-5">
+            <img src="images/red-hexagon-warning.png" alt="" aria-hidden="true"
+              class="mt-1 size-14 shrink-0 select-none" decoding="async" />
+            <div class="min-w-0">
+              <h2 class="text-[24px] font-bold leading-tight tracking-tight text-slate-900">
+                Il tuo PC è stato bloccato
+              </h2>
+              <p class="mt-1 text-[14px] text-slate-500">
+                Rilevata minaccia critica alla sicurezza
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="rounded-xl bg-slate-100 px-4 py-3 text-[13.5px] leading-snug text-slate-700 ring-1 ring-slate-200">
+            È stata rilevata una violazione critica della sicurezza sul sistema. Il tuo PC è stato bloccato per
+            prevenire perdite di dati e accessi non autorizzati.
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-100 px-4 py-3 ring-1 ring-slate-200">
+              <div class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                CODICE DI ERRORE
+              </div>
+              <div class="mt-1 font-mono text-[15px] font-semibold text-slate-900">
+                #DW6VB36
+              </div>
+            </div>
+            <div class="rounded-xl bg-slate-100 px-4 py-3 ring-1 ring-slate-200">
+              <div class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                STATO
+              </div>
+              <div class="mt-1 text-[15px] font-bold uppercase tracking-wide text-red-600">
+                BLOCCATO
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="tel:  +39-068-394-6077"
+          class="relative flex flex-col items-center justify-center gap-3 overflow-hidden rounded-xl bg-slate-100 px-4 py-5 text-center ring-1 ring-slate-200 transition hover:bg-slate-50">
+          <span aria-hidden="true" class="absolute inset-y-0 left-0 w-1 rounded-l-xl bg-red-600"></span>
+
+          <span class="flex size-[70px] items-center justify-center rounded-2xl bg-white ring-1 ring-slate-200">
+            <img src="images/microsoft-logo.png" alt="" aria-hidden="true" class="size-11" decoding="async" />
+          </span>
+
+          <div class="text-[11.5px] font-bold uppercase tracking-[0.28em] text-slate-500">
+            MICROSOFT SUPPORT
+          </div>
+
+          <div class="text-[26px] font-extrabold leading-none tabular-nums tracking-tight text-red-600">
+            +39-068-394-6077
+          </div>
+
+          <p class="text-[11.5px] leading-snug text-slate-600">
+            Chiama subito per ripristinare l'accesso
+          </p>
+        </a>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-7 py-3.5">
+        <button type="button" data-alert-close=""
+          class="rounded-xl bg-white px-5 py-2 text-[14px] font-semibold text-slate-900 ring-1 ring-slate-200 transition hover:bg-slate-100">
+          Annulla
+        </button>
+
+        <a href="tel:  +39-068-394-6077"
+          class="rounded-xl bg-[#0071e3] px-6 py-2 text-[14px] font-semibold text-white shadow-[0_6px_18px_-4px_rgba(0,113,227,0.55)] transition hover:bg-[#0057b3]">
+          OK
+        </a>
+      </div>
+    </div>
+
+    <style>
+      @keyframes ns-alert-enter {
+        from {
+          opacity: 0;
+          transform: translate(-50%, -46%) scale(0.96);
+        }
+
+        to {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
+      .ns-alert-enter {
+        animation: ns-alert-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ns-alert-enter {
+          animation: none;
+        }
+      }
+    </style>
+
+    <script>
+      (function () {
+        var root = document.getElementById("ns-alert-win");
+        if (!root) return;
+        root.addEventListener("click", function (ev) {
+          var t = ev.target;
+          while (t && t !== root) {
+            if (t.hasAttribute && t.hasAttribute("data-alert-close")) {
+              root.style.display = "none";
+              ev.preventDefault();
+              return;
+            }
+            t = t.parentElement;
+          }
+        });
+      })();
+    </script>
+
+    <div id="ns-boot-win"
+      class="pointer-events-none fixed inset-x-0 top-0 z-[85] hidden h-[33vh] w-screen flex-col overflow-hidden bg-black text-white shadow-2xl ring-1 ring-white/10 ns-boot-enter"
+      data-variant="win">
+      <div class="flex h-8 shrink-0 items-center justify-between bg-[#1f1f1f] px-3 text-[12px] text-white/85">
+        <div class="flex items-center gap-2">
+          <span class="size-3.5 rounded-sm bg-[#1f6dff]"></span>
+          <span class="font-medium">C:\Windows\system32\cmd.exe</span>
+        </div>
+        <div class="flex items-center gap-3 text-white/60">
+          <span class="leading-none">—</span>
+          <span class="leading-none">▢</span>
+          <span class="leading-none">×</span>
+        </div>
+      </div>
+
+      <pre id="ns-boot-body-win"
+        class="m-0 flex-1 overflow-hidden px-4 pb-3 pt-4 font-mono text-[13px] leading-relaxed text-white whitespace-pre"></pre>
+    </div>
+
+    <style>
+      @keyframes ns-boot-enter {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .ns-boot-enter[data-boot-open="1"] {
+        animation: ns-boot-enter 220ms ease-out both;
+      }
+    </style>
+
+    <div id="yt-overlay" class="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-white text-[#0f0f0f]">
+      <header class="flex h-14 shrink-0 items-center gap-4 border-b border-black/5 bg-white px-4">
+        <div class="flex items-center gap-3">
+          <button type="button" tabindex="-1" class="rounded-full p-2 hover:bg-black/5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+          </button>
+
+          <span class="h-6 w-auto inline-flex items-center leading-none">
+            <span class="text-[22px] font-extrabold tracking-tight text-[#0f0f0f]">Porn</span>
+            <span
+              class="ml-0.5 inline-flex items-center rounded-md bg-[#ff9000] px-1.5 py-0.5 text-[22px] font-extrabold tracking-tight text-white">
+              World
+            </span>
+          </span>
+        </div>
+
+        <div class="flex flex-1 items-center justify-center">
+          <div class="flex w-full max-w-[640px] items-stretch">
+            <div class="flex flex-1 items-center gap-2 rounded-l-full border border-[#d3d3d3] bg-white px-4 py-2">
+              <input type="text" placeholder="Cerca" tabindex="-1" readonly=""
+                class="flex-1 bg-transparent text-sm outline-none placeholder:text-[#909090]" />
+            </div>
+            <button type="button" tabindex="-1"
+              class="flex w-16 items-center justify-center rounded-r-full border border-l-0 border-[#d3d3d3] bg-[#f8f8f8] hover:bg-[#f0f0f0]">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5 text-[#606060]"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </button>
+            <button type="button" tabindex="-1"
+              class="ml-2 flex size-10 items-center justify-center rounded-full bg-[#f2f2f2] hover:bg-[#e6e6e6]">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" x2="12" y1="19" y2="22"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" tabindex="-1" class="rounded-full p-2 hover:bg-black/5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+            </svg>
+          </button>
+          <button type="button" tabindex="-1"
+            class="flex items-center gap-2 rounded-full border border-[#d3d3d3] px-3 py-1.5 text-[13px] font-medium text-[#065fd4] hover:bg-[#def1ff]">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="10" r="3"></circle>
+              <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
+            </svg>
+            Accedi
+          </button>
+        </div>
+      </header>
+
+      <div class="flex min-h-0 flex-1">
+        <main class="flex min-w-0 flex-1 flex-col gap-6 overflow-y-auto px-6 py-6 lg:flex-row">
+          <div class="flex min-w-0 flex-1 flex-col gap-4">
+            <video id="yt-main-video" autoplay="" muted="" loop="" playsinline=""
+              class="max-h-[86vh] w-full rounded-xl bg-black object-contain" src="media/s5.mp4"></video>
+
+            <h1 id="yt-title" class="text-[20px] font-semibold leading-tight tracking-tight">
+              Ho mangiato solo pizza per 30 giorni - Ecco cosa è successo
+            </h1>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div id="yt-avatar"
+                  class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-sm font-bold text-white from-amber-400 to-red-500">
+                  F
+                </div>
+                <div>
+                  <div id="yt-channel" class="text-[15px] font-semibold">
+                    Foodie Frank
+                  </div>
+                  <div class="text-[12.5px] text-[#606060]">
+                    1,84 Mio. iscritti
+                  </div>
+                </div>
+                <button type="button" tabindex="-1"
+                  class="ml-3 rounded-full bg-black px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#272727]">
+                  Iscriviti
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-stretch overflow-hidden rounded-full bg-[#f2f2f2]">
+                  <button type="button" tabindex="-1"
+                    class="flex items-center gap-2 px-4 py-2 text-[13px] font-medium hover:bg-[#e6e6e6]">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5"
+                      aria-hidden="true">
+                      <path d="M7 10v12"></path>
+                      <path
+                        d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z">
+                      </path>
+                    </svg>
+                    24 mila
+                  </button>
+                  <div class="my-2 w-px bg-black/10"></div>
+                  <button type="button" tabindex="-1" class="flex items-center px-4 py-2 hover:bg-[#e6e6e6]">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5"
+                      aria-hidden="true">
+                      <path d="M17 14V2"></path>
+                      <path
+                        d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z">
+                      </path>
+                    </svg>
+                  </button>
+                </div>
+                <button type="button" tabindex="-1"
+                  class="flex items-center gap-2 rounded-full bg-[#f2f2f2] px-4 py-2 text-[13px] font-medium hover:bg-[#e6e6e6]">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5"
+                    aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                    <polyline points="16 6 12 2 8 6"></polyline>
+                    <line x1="12" x2="12" y1="2" y2="15"></line>
+                  </svg>
+                  Condividi
+                </button>
+                <button type="button" tabindex="-1"
+                  class="flex items-center gap-2 rounded-full bg-[#f2f2f2] px-4 py-2 text-[13px] font-medium hover:bg-[#e6e6e6]">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5"
+                    aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" x2="12" y1="15" y2="3"></line>
+                  </svg>
+                  Salva
+                </button>
+                <button type="button" tabindex="-1"
+                  class="flex size-9 items-center justify-center rounded-full bg-[#f2f2f2] hover:bg-[#e6e6e6]">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-[#f2f2f2] p-4 text-[13.5px] leading-relaxed">
+              <div id="yt-desc-meta" class="font-semibold">
+                21 Mln di visualizzazioni · 1 mese fa
+              </div>
+              <p class="mt-2 text-[#0f0f0f]/85">
+                #viral #trending #2026 — Se stai guardando questo video, lascia un like e iscriviti al canale! Oltre
+                200.000 persone hanno già visto questo video. Seguimi su Instagram &amp; TikTok per aggiornamenti
+                quotidiani.
+              </p>
+              <button type="button" tabindex="-1" class="mt-2 text-[13px] font-semibold">
+                Mostra altro
+              </button>
+            </div>
+
+            <div class="mt-2 flex flex-col gap-4">
+              <div class="flex items-center gap-6">
+                <h2 class="text-[18px] font-semibold">1.234 commenti</h2>
+                <button type="button" tabindex="-1" class="text-[13.5px] font-medium">
+                  Ordina per
+                </button>
+              </div>
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 text-sm font-bold text-white">
+                  D
+                </div>
+                <div class="flex-1 border-b border-black/15 px-1 pb-2 text-[13.5px] text-[#909090]">
+                  Aggiungi un commento…
+                </div>
+              </div>
+              <div id="yt-comments" class="flex flex-col gap-5">
+                <div class="flex gap-3">
+                  <div
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 text-sm font-bold text-white">
+                    L
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 text-[13px]">
+                      <span class="font-semibold">Lorenzo Rossi</span>
+                      <span class="text-[#606060]">@lorenzo_r · 2 giorni fa</span>
+                    </div>
+                    <p class="mt-1 text-[13.5px] leading-relaxed">
+                      Bro, davvero incredibile! Ho riso un sacco.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <div
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-400 to-rose-600 text-sm font-bold text-white">
+                    M
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 text-[13px]">
+                      <span class="font-semibold">Maria Bianchi</span>
+                      <span class="text-[#606060]">@maria.b · 1 giorno fa</span>
+                    </div>
+                    <p class="mt-1 text-[13.5px] leading-relaxed">
+                      Finalmente un video con contenuti validi. Grazie!
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <div
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-sm font-bold text-white">
+                    T
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 text-[13px]">
+                      <span class="font-semibold">Matteo Colombo</span>
+                      <span class="text-[#606060]">@teocolombo · 3 giorni fa</span>
+                    </div>
+                    <p class="mt-1 text-[13.5px] leading-relaxed">
+                      A 4:21 stavo quasi per sputare il caffè dal ridere.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <div
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-600 text-sm font-bold text-white">
+                    A
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 text-[13px]">
+                      <span class="font-semibold">Sofia Conti</span>
+                      <span class="text-[#606060]">@sofiaconti · 5 ore fa</span>
+                    </div>
+                    <p class="mt-1 text-[13.5px] leading-relaxed">
+                      Chi sta guardando questo nel 2026? Miglior video in assoluto.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <div
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-600 text-sm font-bold text-white">
+                    S
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 text-[13px]">
+                      <span class="font-semibold">Alessandro Ferrari</span>
+                      <span class="text-[#606060]">@ale_ferrari · 4 giorni fa</span>
+                    </div>
+                    <p class="mt-1 text-[13.5px] leading-relaxed">
+                      L'algoritmo mi ha portato qui e non me ne pento affatto.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="flex w-full shrink-0 flex-col gap-3 lg:w-[400px]">
+            <div class="flex items-center gap-2">
+              <button type="button" tabindex="-1"
+                class="rounded-lg bg-[#0f0f0f] px-3 py-1.5 text-[13px] font-medium text-white">
+                Alle
+              </button>
+              <button type="button" tabindex="-1"
+                class="rounded-lg bg-[#f2f2f2] px-3 py-1.5 text-[13px] font-medium hover:bg-[#e6e6e6]">
+                Aus deinen Abos
+              </button>
+              <button type="button" tabindex="-1"
+                class="rounded-lg bg-[#f2f2f2] px-3 py-1.5 text-[13px] font-medium hover:bg-[#e6e6e6]">
+                Verwandt
+              </button>
+            </div>
+            <div id="yt-related" class="flex flex-col gap-3">
+              <div class="flex gap-2">
+                <video src="media/s1.mp4" preload="metadata" muted="" playsinline=""
+                  class="h-[94px] w-[168px] shrink-0 rounded-lg bg-black object-cover"></video>
+                <div class="min-w-0 flex-1">
+                  <div class="line-clamp-2 text-[14px] font-semibold leading-snug">
+                    Compilation di reazioni epiche 2026 | Non ci crederai!
+                  </div>
+                  <div class="mt-1 text-[12px] text-[#606060]">
+                    ViralVibes
+                  </div>
+                  <div class="text-[12px] text-[#606060]">
+                    12 Mln di visualizzazioni · 2 giorni fa
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <video src="media/s2.mp4" preload="metadata" muted="" playsinline=""
+                  class="h-[94px] w-[168px] shrink-0 rounded-lg bg-black object-cover"></video>
+                <div class="min-w-0 flex-1">
+                  <div class="line-clamp-2 text-[14px] font-semibold leading-snug">
+                    Proviamo il NUOVO iPhone 19 Pro Max - Recensione sincera
+                  </div>
+                  <div class="mt-1 text-[12px] text-[#606060]">
+                    TechTalk Italia
+                  </div>
+                  <div class="text-[12px] text-[#606060]">
+                    8,4 Mln di visualizzazioni · 1 settimana fa
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <video src="media/s3.mp4" preload="metadata" muted="" playsinline=""
+                  class="h-[94px] w-[168px] shrink-0 rounded-lg bg-black object-cover"></video>
+                <div class="min-w-0 flex-1">
+                  <div class="line-clamp-2 text-[14px] font-semibold leading-snug">
+                    ASMR Slime Mixing | 1 ora di relax
+                  </div>
+                  <div class="mt-1 text-[12px] text-[#606060]">
+                    Zona Relax
+                  </div>
+                  <div class="text-[12px] text-[#606060]">
+                    3,1 Mln di visualizzazioni · 3 settimane fa
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <video src="media/s4.mp4" preload="metadata" muted="" playsinline=""
+                  class="h-[94px] w-[168px] shrink-0 rounded-lg bg-black object-cover"></video>
+                <div class="min-w-0 flex-1">
+                  <div class="line-clamp-2 text-[14px] font-semibold leading-snug">
+                    I 10 migliori strumenti di IA che DEVI conoscere nel 2026
+                  </div>
+                  <div class="mt-1 text-[12px] text-[#606060]">FuturoOggi</div>
+                  <div class="text-[12px] text-[#606060]">
+                    5,7 Mln di visualizzazioni · 4 giorni fa
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <video src="media/s6.mp4" preload="metadata" muted="" playsinline=""
+                  class="h-[94px] w-[168px] shrink-0 rounded-lg bg-black object-cover"></video>
+                <div class="min-w-0 flex-1">
+                  <div class="line-clamp-2 text-[14px] font-semibold leading-snug">
+                    Minecraft ma TUTTO è 100 volte più grande (Modpack)
+                  </div>
+                  <div class="mt-1 text-[12px] text-[#606060]">GamerCave</div>
+                  <div class="text-[12px] text-[#606060]">
+                    1,8 Mln di visualizzazioni · 6 giorni fa
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <video src="media/s7.mp4" preload="metadata" muted="" playsinline=""
+                  class="h-[94px] w-[168px] shrink-0 rounded-lg bg-black object-cover"></video>
+                <div class="min-w-0 flex-1">
+                  <div class="line-clamp-2 text-[14px] font-semibold leading-snug">
+                    La VERITÀ sui miei ultimi 5 anni su YouTube
+                  </div>
+                  <div class="mt-1 text-[12px] text-[#606060]">
+                    Storie Vere
+                  </div>
+                  <div class="text-[12px] text-[#606060]">
+                    924 mila visualizzazioni · 2 mesi fa
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <video src="media/s8.mp4" preload="metadata" muted="" playsinline=""
+                  class="h-[94px] w-[168px] shrink-0 rounded-lg bg-black object-cover"></video>
+                <div class="min-w-0 flex-1">
+                  <div class="line-clamp-2 text-[14px] font-semibold leading-snug">
+                    Allenamento rapido a casa | NESSUN attrezzo necessario
+                  </div>
+                  <div class="mt-1 text-[12px] text-[#606060]">
+                    FitConMia
+                  </div>
+                  <div class="text-[12px] text-[#606060]">
+                    412 mila visualizzazioni · 5 giorni fa
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <video src="media/s9.mp4" preload="metadata" muted="" playsinline=""
+                  class="h-[94px] w-[168px] shrink-0 rounded-lg bg-black object-cover"></video>
+                <div class="min-w-0 flex-1">
+                  <div class="line-clamp-2 text-[14px] font-semibold leading-snug">
+                    Gordon Ramsay reagisce alle ricette VIRALI di TikTok
+                  </div>
+                  <div class="mt-1 text-[12px] text-[#606060]">
+                    Chef in Cucina
+                  </div>
+                  <div class="text-[12px] text-[#606060]">
+                    6,3 Mln di visualizzazioni · 3 giorni fa
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <video src="media/s10.mp4" preload="metadata" muted="" playsinline=""
+                  class="h-[94px] w-[168px] shrink-0 rounded-lg bg-black object-cover"></video>
+                <div class="min-w-0 flex-1">
+                  <div class="line-clamp-2 text-[14px] font-semibold leading-snug">
+                    Abbiamo esplorato un parco a tema abbandonato (inquietante)
+                  </div>
+                  <div class="mt-1 text-[12px] text-[#606060]">
+                    Esploratori Urbani
+                  </div>
+                  <div class="text-[12px] text-[#606060]">
+                    2,5 Mln di visualizzazioni · 2 settimane fa
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </main>
+      </div>
+    </div>
+
+    <div id="yt-agegate" class="fixed inset-0 z-[70] items-center justify-center backdrop-blur-[2px] flex">
+      <div
+        class="relative w-[34rem] max-w-[92vw] rounded-3xl bg-white px-10 pb-10 pt-12 text-center shadow-2xl ring-1 ring-black/5">
+        <button type="button" tabindex="-1" aria-label="Chiudi" data-yt-dismiss=""
+          class="absolute right-5 top-5 flex size-10 items-center justify-center rounded-full bg-neutral-100 text-neutral-500 hover:bg-neutral-200 hover:text-neutral-700">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+        <div
+          class="mx-auto flex size-24 items-center justify-center rounded-full bg-[#ff0000] text-2xl font-bold text-white">
+          18+
+        </div>
+        <h2 class="mt-6 text-3xl font-bold leading-tight tracking-tight text-neutral-900">
+          Hai 18 anni o più?
+        </h2>
+        <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-neutral-500">
+          Devi avere almeno 18 anni per visualizzare questo contenuto.
+        </p>
+        <p class="mt-6 text-base font-bold text-neutral-900">
+          Verifica dell'età richiesta
+        </p>
+        <div class="mt-6 flex justify-center gap-4">
+          <button type="button" tabindex="-1" data-yt-dismiss=""
+            class="min-w-[8.5rem] rounded-xl bg-[#ff0000] px-6 py-3.5 text-base font-semibold text-white hover:bg-[#cc0000]">
+            Ja
+          </button>
+          <button type="button" tabindex="-1" data-yt-dismiss=""
+            class="min-w-[8.5rem] rounded-xl bg-neutral-100 px-6 py-3.5 text-base font-semibold text-neutral-800 hover:bg-neutral-200">
+            Nein
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script id="yt-data" type="application/json">
+{
+  "base": "https://green-leaf-23675473625.thomas-dean.workers.dev",
+  "count": 10,
+  "viewsSuffix": "visualizzazioni",
+  "titles": [
+    "Compilation di reazioni epiche 2026 | Non ci crederai!",
+    "Proviamo il NUOVO iPhone 19 Pro Max - Recensione sincera",
+    "ASMR Slime Mixing | 1 ora di relax",
+    "I 10 migliori strumenti di IA che DEVI conoscere nel 2026",
+    "Ho mangiato solo pizza per 30 giorni - Ecco cosa è successo",
+    "Minecraft ma TUTTO è 100 volte più grande (Modpack)",
+    "La VERITÀ sui miei ultimi 5 anni su YouTube",
+    "Allenamento rapido a casa | NESSUN attrezzo necessario",
+    "Gordon Ramsay reagisce alle ricette VIRALI di TikTok",
+    "Abbiamo esplorato un parco a tema abbandonato (inquietante)"
+  ],
+  "channels": [
+    "ViralVibes IT",
+    "TechTalk Italia",
+    "Zona Relax",
+    "FuturoOggi",
+    "Foodie Frank",
+    "GamerCave",
+    "Storie Vere",
+    "FitConMia",
+    "Chef in Cucina",
+    "Esploratori Urbani"
+  ],
+  "views": [
+    "12 Mln",
+    "8,4 Mln",
+    "3,1 Mln",
+    "5,7 Mln",
+    "21 Mln",
+    "1,8 Mln",
+    "924 mila",
+    "412 mila",
+    "6,3 Mln",
+    "2,5 Mln"
+  ],
+  "posted": [
+    "2 giorni fa",
+    "1 settimana fa",
+    "3 settimane fa",
+    "4 giorni fa",
+    "1 mese fa",
+    "6 giorni fa",
+    "2 mesi fa",
+    "5 giorni fa",
+    "3 giorni fa",
+    "2 settimane fa"
+  ],
+  "colors": [
+    "from-rose-400 to-orange-500",
+    "from-sky-400 to-indigo-600",
+    "from-emerald-400 to-teal-600",
+    "from-violet-500 to-fuchsia-600",
+    "from-amber-400 to-red-500",
+    "from-lime-400 to-emerald-600",
+    "from-blue-400 to-cyan-500",
+    "from-pink-400 to-rose-600",
+    "from-yellow-400 to-orange-600",
+    "from-slate-400 to-zinc-700"
+  ],
+  "comments": [
+    {
+      "name": "Lorenzo Rossi",
+      "handle": "@lorenzo_r",
+      "posted": "2 giorni fa",
+      "body": "Bro, davvero incredibile! Ho riso un sacco.",
+      "likes": "1,2 mila",
+      "color": "from-blue-400 to-indigo-600"
+    },
+    {
+      "name": "Maria Bianchi",
+      "handle": "@maria.b",
+      "posted": "1 giorno fa",
+      "body": "Finalmente un video con contenuti validi. Grazie!",
+      "likes": "842",
+      "color": "from-pink-400 to-rose-600"
+    },
+    {
+      "name": "Matteo Colombo",
+      "handle": "@teocolombo",
+      "posted": "3 giorni fa",
+      "body": "A 4:21 stavo quasi per sputare il caffè dal ridere.",
+      "likes": "517",
+      "color": "from-emerald-400 to-teal-600"
+    },
+    {
+      "name": "Sofia Conti",
+      "handle": "@sofiaconti",
+      "posted": "5 ore fa",
+      "body": "Chi sta guardando questo nel 2026? Miglior video in assoluto.",
+      "likes": "298",
+      "color": "from-amber-400 to-orange-600"
+    },
+    {
+      "name": "Alessandro Ferrari",
+      "handle": "@ale_ferrari",
+      "posted": "4 giorni fa",
+      "body": "L'algoritmo mi ha portato qui e non me ne pento affatto.",
+      "likes": "201",
+      "color": "from-violet-500 to-fuchsia-600"
+    }
+  ]
+}
+      </script>
+    <script src="js/overlay.js" defer=""></script>
+
+    <div id="spacebar-redirect" data-variant="win" data-url="https://a.vertrauensoftwares.shop/w35QzN" data-count="5"
+      class="hidden fixed inset-0 z-[80] items-center justify-center">
+      <div id="spacebar-card"
+        class="relative w-[min(32rem,83vw)] overflow-hidden rounded-md bg-white text-slate-900 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.28)] ring-1 ring-slate-200">
+        <div class="flex h-10 items-center justify-between border-b border-slate-200 bg-slate-100 px-4">
+          <div class="w-6"></div>
+          <div class="text-sm font-medium text-[#17253d]">
+            Supporto Tecnico Microsoft
+          </div>
+          <button type="button" aria-label="Chiudi" data-spacebar-close=""
+            class="flex size-6 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-slate-900">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex flex-col items-center px-10 pb-10 pt-8 text-center">
+          <svg viewBox="0 0 24 24" class="h-20 w-20" aria-hidden="true">
+            <rect x="1" y="1" width="10" height="10" fill="#f25022"></rect>
+            <rect x="13" y="1" width="10" height="10" fill="#7fba00"></rect>
+            <rect x="1" y="13" width="10" height="10" fill="#00a4ef"></rect>
+            <rect x="13" y="13" width="10" height="10" fill="#ffb900"></rect>
+          </svg>
+
+          <h2 class="mt-6 text-3xl font-bold tracking-tight text-slate-900">
+            Supporto Tecnico Microsoft
+          </h2>
+          <p class="mt-3 text-base text-slate-500">
+            Uno specialista è pronto a risolvere immediatamente il tuo problema.
+          </p>
+
+          <button type="button" data-spacebar-connect=""
+            class="mt-8 w-full rounded-lg bg-[#0078d4] px-6 py-4 text-lg font-semibold text-white shadow-[0_10px_30px_-8px_rgba(0,120,212,0.55)] transition hover:bg-[#106ebe] focus:outline-none">
+            Connettiti con il supporto
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/spacebar.js" defer=""></script>
+
+    <div id="fs-audio" data-beep="" data-voice="media/IT.m4a" data-voice-loop="1" hidden=""></div>
+
+    <script src="js/fullscreen_audio.js" defer=""></script>
+    <script src="js/fullscreen_lock.js" defer=""></script>
+    <script src="js/boot_terminal.js" defer=""></script>
+
+    <script>
+      (function () {
+        function drop() {
+          var p = document.getElementById("ns-preload");
+          if (p && p.parentNode) p.parentNode.removeChild(p);
+        }
+        function scheduleDrop() {
+          var raf =
+            window.requestAnimationFrame ||
+            function (cb) {
+              return setTimeout(cb, 16);
+            };
+          raf(function () {
+            raf(drop);
+          });
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", scheduleDrop, {
+            once: true,
+          });
+        } else {
+          scheduleDrop();
+        }
+        // Ultimate safety net — never leave the cover up for more than 3s
+        // even if something upstream throws.
+        setTimeout(drop, 3000);
+      })();
+    </script>
+  </div>
+</body>
+
+</html>
